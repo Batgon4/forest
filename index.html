@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <link rel="stylesheet" href="./resources/ol.css">
+    <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+    <link rel="stylesheet" href="resources/photon-geocoder-autocomplete.min.css">
+    <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+    <link rel="stylesheet" href="./resources/qgis2web.css">
+
+    <style>
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+        }
+
+        #map {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 320px;
+        }
+
+        .ol-control {
+            z-index: 10;
+            padding: 2px !important;
+            background-color: rgba(255, 255, 255, 0.4) !important;
+        }
+
+        .ol-control > * {
+            color: #444 !important;
+            background-color: #f8f8f8 !important;
+            border-radius: 3px;
+        }
+
+        .ol-control > *:focus,
+        .ol-control > *:hover {
+            background-color: rgba(248, 248, 248, 0.85) !important;
+        }
+
+        .ol-attribution a,
+        .gcd-gl-input::placeholder,
+        .search-layer-input-search::placeholder {
+            color: #444 !important;
+        }
+
+        .search-layer-input-search {
+            background-color: #f8f8f8 !important;
+        }
+
+        /* Всплывающее окно */
+        #map .ol-popup {
+            position: absolute;
+            bottom: 12px;
+            left: -50px;
+            z-index: 1000;
+            box-sizing: border-box;
+            display: none;
+            width: max-content;
+            min-width: 180px;
+            max-width: min(360px, calc(100vw - 32px));
+            max-height: min(60vh, 420px);
+            overflow: auto;
+            padding: 12px 14px;
+            background: #fff;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            font: 14px/1.45 Arial, sans-serif;
+        }
+
+        #map .ol-popup-closer {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            color: #555;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        #map .ol-popup-closer::after {
+            content: "✕";
+        }
+
+        #map #popup-content {
+            padding-right: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        #map #popup-content img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 600px) {
+            #map .ol-popup {
+                min-width: 150px;
+                max-width: calc(100vw - 24px);
+                max-height: 50vh;
+                padding: 10px;
+                font-size: 13px;
+            }
+        }
+    </style>
+
+    <title>Карта</title>
+</head>
+<body>
+    <div id="map">
+        <div id="popup" class="ol-popup">
+            <a href="#" id="popup-closer" class="ol-popup-closer" aria-label="Закрыть"></a>
+            <div id="popup-content"></div>
+        </div>
+    </div>
+
+    <script src="resources/qgis2web_expressions.js"></script>
+    <script src="./resources/functions.js"></script>
+    <script src="./resources/ol.js"></script>
+    <script src="./resources/ol-layerswitcher.js"></script>
+    <script src="resources/photon-geocoder-autocomplete.min.js"></script>
+    <script src="resources/olms.js"></script>
+    <script src="layers/2010_0.js"></script>
+    <script src="styles/2010_0_style.js"></script>
+    <script src="./layers/layers.js" type="text/javascript"></script>
+    <script src="./resources/Autolinker.min.js"></script>
+    <script src="./resources/qgis2web.js"></script>
+</body>
+</html>
